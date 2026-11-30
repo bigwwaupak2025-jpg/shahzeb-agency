@@ -47,7 +47,7 @@
       });
     });
     render();
-    if (!reduce) timer = setInterval(function () { go(idx + 1); }, 3800);
+    timer = setInterval(function () { go(idx + 1); }, 3500);
   }
 
   // A-to-Z phases
@@ -122,4 +122,37 @@
   });
 
   var y = document.getElementById('year'); if (y) y.textContent = new Date().getFullYear();
+})();
+
+/* Portfolio filter + video player */
+(function () {
+  var tabs = document.querySelectorAll('.wtab');
+  if (tabs.length) {
+    var secs = document.querySelectorAll('.wsec');
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () {
+        var f = t.getAttribute('data-filter');
+        tabs.forEach(function (x) { x.setAttribute('aria-pressed', x === t ? 'true' : 'false'); });
+        secs.forEach(function (s) { s.hidden = !(f === 'all' || s.getAttribute('data-cat') === f); });
+      });
+    });
+  }
+  var dlg = document.getElementById('player');
+  if (!dlg) return;
+  var frame = document.getElementById('plFrame'), ttl = document.getElementById('plTitle');
+  function close() { frame.innerHTML = ''; if (dlg.open) dlg.close(); }
+  document.querySelectorAll('.wplay').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var v = b.getAttribute('data-video'), y = b.getAttribute('data-youtube');
+      ttl.textContent = b.getAttribute('data-title') || 'Video';
+      frame.innerHTML = '';
+      dlg.classList.toggle('vert', b.hasAttribute('data-vertical'));
+      if (v) { var el = document.createElement('video'); el.src = v; el.controls = true; el.autoplay = true; el.playsInline = true; frame.appendChild(el); }
+      else if (y) { var f = document.createElement('iframe'); f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(y) + '?autoplay=1&rel=0'; f.allow = 'autoplay; encrypted-media; picture-in-picture'; f.allowFullscreen = true; f.title = ttl.textContent; frame.appendChild(f); }
+      if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+    });
+  });
+  document.getElementById('plClose').addEventListener('click', close);
+  dlg.addEventListener('close', function () { frame.innerHTML = ''; });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) close(); });
 })();
