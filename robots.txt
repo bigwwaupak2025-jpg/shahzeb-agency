@@ -1,4 +1,2 @@
 User-agent: *
 Allow: /
-
-Sitemap: https://bigwwaupak2025-jpg.github.io/shahzeb-agency/sitemap.xml
